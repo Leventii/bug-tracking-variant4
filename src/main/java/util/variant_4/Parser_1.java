@@ -30,26 +30,26 @@ public class Parser_1 {
         return expression;
     }
 
-    // исправление, если пропущены знаки умножения '*'
-    public String fixMultipleSignLack(String expression) {
-        int index = 0;
-        char currentChar;
-        char prevChar = '(';
-        while (index < expression.length()) {
-            currentChar = expression.charAt(index);
-            // в ситуации, когда 2(4 + 5) первый символ знак, второй - скобка, между ними
-            // пропущен знак умножения или ситуация (2 + 5)(5 + 3)
-            if (currentChar == '(' && (Character.isDigit(prevChar) || prevChar == ')')) {
-                expression = expression.substring(0, index) +
-                        "/" + expression.substring(index);
-                prevChar = '*';
-            } else {
-                // переходим на следующий знак
-                prevChar = currentChar;
-            }
-            index++;
+        // исправление, если пропущены знаки умножения '*'
+        public String fixMultipleSignLack(String expression) {
+        String result = expression;
+        
+        // Замена "--" на "+"
+        while (result.contains("--")) {
+            result = result.replace("--", "+");
         }
-        return expression;
+        
+        // Замена "+-" на "-"
+        while (result.contains("+-")) {
+            result = result.replace("+-", "-");
+        }
+        
+        // Замена "-+" на "-"
+        while (result.contains("-+")) {
+            result = result.replace("-+", "-");
+        }
+        
+        return result;
     }
 
     // производит вычисления
